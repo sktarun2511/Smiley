@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f2">
+  <title>SketchPad — Creative workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SketchPad home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Sketch<span class="brand-light">Pad</span></span>
+      </a>
+      <div class="document-name">
+        <input id="documentName" aria-label="Document name" value="Untitled design">
+        <span class="saved-state" id="savedState"><span></span> Unsaved</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="undoButton" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+        <button class="icon-button" id="redoButton" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+        <span class="divider"></span>
+        <button class="icon-button" id="themeButton" title="Toggle light and dark theme" aria-label="Toggle theme">☾</button>
+        <button class="button button-quiet" id="importButton"><span>＋</span> Import</button>
+        <button class="button button-dark" id="exportButton"><span>↥</span> Export</button>
+      </div>
+    </header>
+
+    <div class="workspace-row">
+      <aside class="tool-rail" aria-label="Drawing tools">
+        <div class="tool-group">
+          <button class="tool-button active" data-tool="select" title="Select · V" aria-label="Select">↖</button>
+          <button class="tool-button" data-tool="pan" title="Hand / pan · H" aria-label="Pan">✥</button>
+        </div>
+        <div class="rail-divider"></div>
+        <div class="tool-group">
+          <button class="tool-button" data-tool="pen" title="Pen · P" aria-label="Pen">✎</button>
+          <button class="tool-button" data-tool="pencil" title="Pencil" aria-label="Pencil">⌁</button>
+          <button class="tool-button" data-tool="highlighter" title="Highlighter" aria-label="Highlighter">▰</button>
+          <button class="tool-button" data-tool="eraser" title="Eraser · E" aria-label="Eraser">▱</button>
+        </div>
+        <div class="rail-divider"></div>
+        <div class="tool-group">
+          <button class="tool-button" data-tool="line" title="Line · L" aria-label="Line">／</button>
+          <button class="tool-button" data-tool="rectangle" title="Rectangle · R" aria-label="Rectangle">□</button>
+          <button class="tool-button" data-tool="circle" title="Ellipse · O" aria-label="Ellipse">◯</button>
+          <button class="tool-button" data-tool="triangle" title="Triangle" aria-label="Triangle">△</button>
+          <button class="tool-button" data-tool="arrow" title="Arrow" aria-label="Arrow">➜</button>
+          <button class="tool-button" data-tool="polygon" title="Polygon" aria-label="Polygon">⬡</button>
+          <button class="tool-button" data-tool="curve" title="Curve" aria-label="Curve">⌒</button>
+        </div>
+        <div class="rail-divider"></div>
+        <div class="tool-group">
+          <button class="tool-button" data-tool="text" title="Text · T" aria-label="Text">T</button>
+          <button class="tool-button" data-tool="image" title="Place image" aria-label="Place image">▧</button>
+          <button class="tool-button" data-tool="bucket" title="Fill bucket" aria-label="Fill bucket">▤</button>
+          <button class="tool-button" data-tool="eyedropper" title="Eyedropper · I" aria-label="Eyedropper">◉</button>
+          <button class="tool-button" data-tool="shapes" title="Shape library" aria-label="Shape library">✣</button>
+        </div>
+      </aside>
+
+      <main class="editor">
+        <div class="tabbar" id="tabBar">
+          <div class="tabs" id="tabs"></div>
+          <button class="new-tab" id="newTabButton" title="New canvas">＋</button>
+          <button class="mobile-panel-toggle" id="mobilePanelToggle" aria-label="Show properties panel">‹</button>
+          <button class="preset-button" id="presetButton">▧ <span>Canvas size</span>⌄</button>
+        </div>
+        <div class="canvas-toolbar">
+          <div class="context-tools">
+            <label class="color-control" title="Stroke color">
+              <span class="color-swatch" id="colorSwatch"></span>
+              <input type="color" id="colorPicker" value="#202124" aria-label="Stroke color">
+            </label>
+            <span class="tiny-divider"></span>
+            <label class="mini-control" title="Stroke thickness">↔ <input type="number" id="strokeWidth" value="4" min="1" max="80" aria-label="Stroke thickness"></label>
+            <label class="mini-control eraser-size" title="Eraser shape"><select id="eraserShape" aria-label="Eraser shape"><option value="round">Round</option><option value="square">Square</option></select></label>
+            <select id="brushStyle" aria-label="Brush style" title="Brush style">
+              <option value="pen">Pen</option><option value="pencil">Pencil</option>
+              <option value="marker">Marker</option><option value="highlighter">Highlighter</option>
+            </select>
+            <span class="tiny-divider"></span>
+            <label class="fill-control"><input type="checkbox" id="fillEnabled"> Fill</label>
+            <label class="color-control fill-color" title="Fill color">
+              <span class="color-swatch" id="fillSwatch"></span>
+              <input type="color" id="fillColor" value="#d9d9d6" aria-label="Fill color">
+            </label>
+          </div>
+          <div class="view-tools">
+            <button class="icon-button small" id="gridButton" title="Toggle grid guides">▦</button>
+            <button class="icon-button small" id="rulerButton" title="Toggle rulers">⌗</button>
+            <button class="icon-button small" id="fitButton" title="Fit canvas to screen">⛶</button>
+            <button class="icon-button small" id="zoomOutButton" title="Zoom out">−</button>
+            <button class="zoom-label" id="zoomResetButton" title="Reset zoom">100%</button>
+            <button class="icon-button small" id="zoomInButton" title="Zoom in">＋</button>
+          </div>
+        </div>
+
+        <div class="canvas-stage" id="canvasStage">
+          <div class="ruler ruler-top" id="topRuler"></div>
+          <div class="ruler ruler-left" id="leftRuler"></div>
+          <canvas id="drawingCanvas" aria-label="Drawing canvas" tabindex="0"></canvas>
+          <div class="stage-hint" id="stageHint">Drag to draw <span>·</span> Space + drag to pan <span>·</span> Ctrl/Cmd + V to paste</div>
+        </div>
+
+        <footer class="statusbar">
+          <div class="status-left"><span class="status-dot"></span><span id="statusMessage">Ready to create</span></div>
+          <div class="status-right"><span id="canvasDimensions">1200 × 800 px</span><span class="status-separator"></span><span id="objectCount">0 objects</span></div>
+        </footer>
+      </main>
+
+      <aside class="inspector" aria-label="Properties and layers">
+        <div class="panel-tabs">
+          <button class="panel-tab active" data-panel="design">Design</button>
+          <button class="panel-tab" data-panel="layers">Layers <span id="layerTabCount">1</span></button>
+        </div>
+        <section class="panel-section" id="designPanel">
+          <div class="section-heading"><span>Selection</span><span class="subtle" id="selectionType">Canvas</span></div>
+          <div class="property-grid">
+            <label>X <input type="number" id="propX" value="0"></label>
+            <label>Y <input type="number" id="propY" value="0"></label>
+            <label>W <input type="number" id="propW" value="0"></label>
+            <label>H <input type="number" id="propH" value="0"></label>
+          </div>
+          <label class="property-label">Rotation <span class="range-line"><input type="range" id="propRotation" min="-180" max="180" value="0"><output id="rotationValue">0°</output></span></label>
+          <div class="section-divider"></div>
+          <div class="section-heading"><span>Appearance</span></div>
+          <label class="property-label">Background</label>
+          <select class="wide-select" id="backgroundType">
+            <option value="solid">Solid color</option><option value="transparent">Transparent</option>
+            <option value="grid">Grid pattern</option><option value="gradient">Soft gradient</option>
+            <option value="image">Image background</option>
+          </select>
+          <div class="background-row">
+            <label class="color-control" title="Canvas background">
+              <span class="color-swatch" id="backgroundSwatch"></span>
+              <input type="color" id="backgroundColor" value="#ffffff" aria-label="Canvas background color">
+            </label>
+            <span id="backgroundHex">#FFFFFF</span>
+          </div>
+          <label class="property-label">Object fill <span class="subtle">Selected object</span></label>
+          <div class="background-row">
+            <label class="color-control" title="Object fill">
+              <span class="color-swatch" id="objectFillSwatch"></span>
+              <input type="color" id="objectFillColor" value="#d9d9d6" aria-label="Object fill color">
+            </label>
+            <label class="color-control" title="Object border">
+              <span class="color-swatch" id="objectStrokeSwatch"></span>
+              <input type="color" id="objectStrokeColor" value="#202124" aria-label="Object border color">
+            </label>
+            <span class="subtle">Fill / border</span>
+          </div>
+          <label class="property-label">Border thickness <input class="inline-number" type="number" id="objectStrokeWidth" min="1" max="80" value="4" aria-label="Object border thickness"></label>
+          <div class="text-properties" id="textProperties">
+            <label class="property-label">Font family
+              <select class="wide-select" id="fontFamily">
+                <option value="DM Sans, sans-serif">DM Sans</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="monospace">Monospace</option>
+              </select>
+            </label>
+            <label class="property-label">Font size <input class="inline-number" type="number" id="fontSize" min="8" max="240" value="32" aria-label="Font size"></label>
+            <button class="text-button edit-text-button" id="editTextButton">Edit text</button>
+          </div>
+          <div class="section-divider"></div>
+          <div class="section-heading"><span>Colors</span><button class="text-button" id="recentColorsButton">Recent</button></div>
+          <div class="swatch-list" id="paletteSwatches">
+            <button class="palette-swatch" data-color="#202124" style="--swatch:#202124" title="Ink"></button>
+            <button class="palette-swatch" data-color="#777875" style="--swatch:#777875" title="Stone"></button>
+            <button class="palette-swatch" data-color="#d9d9d6" style="--swatch:#d9d9d6" title="Mist"></button>
+            <button class="palette-swatch" data-color="#f2f1ed" style="--swatch:#f2f1ed" title="Paper"></button>
+            <button class="palette-swatch" data-color="#d88978" style="--swatch:#d88978" title="Clay"></button>
+            <button class="palette-swatch" data-color="#8ba69a" style="--swatch:#8ba69a" title="Sage"></button>
+            <button class="palette-swatch" data-color="#dfbd79" style="--swatch:#dfbd79" title="Ochre"></button>
+            <button class="palette-swatch" data-color="#8295ad" style="--swatch:#8295ad" title="Slate"></button>
+          </div>
+          <div class="section-divider"></div>
+          <div class="section-heading"><span>Canvas guides</span></div>
+          <label class="toggle-row"><span>Show grid</span><input type="checkbox" id="gridToggle"><i></i></label>
+          <label class="toggle-row"><span>Show rulers</span><input type="checkbox" id="rulerToggle"><i></i></label>
+        </section>
+
+        <section class="panel-section hidden" id="layersPanel">
+          <div class="section-heading"><span>Layers</span><button class="text-button" id="addLayerButton">＋ Add</button></div>
+          <div class="layer-list" id="layerList"></div>
+          <p class="panel-note">Drag objects on the canvas to move them. Select an object to edit its properties.</p>
+        </section>
+        <div class="inspector-bottom">
+          <button class="bottom-action" id="duplicateButton" title="Duplicate selected object">▣ <span>Duplicate</span></button>
+          <button class="bottom-action danger" id="deleteButton" title="Delete selected object">⌫ <span>Delete</span></button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <input type="file" id="imageInput" accept="image/png,image/jpeg,image/jpg" hidden>
+  <input type="file" id="backgroundImageInput" accept="image/png,image/jpeg,image/jpg" hidden>
+  <input type="file" id="projectInput" accept="application/json,.json" hidden>
+
+  <div class="popover hidden" id="presetMenu">
+    <button data-preset="A4">A4 <span>2480 × 3508</span></button>
+    <button data-preset="Square">Square <span>1200 × 1200</span></button>
+    <button data-preset="Landscape">Landscape <span>1600 × 900</span></button>
+    <button data-preset="Portrait">Portrait <span>900 × 1200</span></button>
+  </div>
+  <div class="popover hidden" id="exportMenu">
+    <button data-export="png">Download PNG <span>Transparent supported</span></button>
+    <button data-export="jpeg">Download JPEG <span>High-quality image</span></button>
+    <button data-export="project">Save editable project <span>JSON document</span></button>
+    <button data-export="open">Open editable project <span>Import a SketchPad file</span></button>
+  </div>
+  <div class="shape-popover hidden" id="shapeMenu">
+    <button data-shape="star">☆ <span>Star</span></button>
+    <button data-shape="hexagon">⬡ <span>Hexagon</span></button>
+    <button data-shape="heart">♡ <span>Heart</span></button>
+    <button data-shape="cloud">☁ <span>Cloud</span></button>
+    <button data-shape="speech">▱ <span>Speech bubble</span></button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
