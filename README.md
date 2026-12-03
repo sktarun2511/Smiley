@@ -1,6 +1,6 @@
-# Ex07 Smiley Drawing using HTML5 Canvas
-## Date:
-03 December 2026
+# Ex 07 Smiley Drawing using HTML5 Canvas
+## Date: 03 December 2026
+## Reg No: 26015012
 ## AIM:
 To design a browser-based drawing application named Smiley using HTML5 Canvas, CSS and vanilla JavaScript.
 ## DESIGN STEPS:
